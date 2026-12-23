@@ -1,0 +1,36 @@
+{
+  "reference": {
+    "sha256": {
+      "engine.py": "826a8fa121761d40fff74478e3f3684ab02b4b6e208ef68206b2baf64ec39612",
+      "test_candidate.py": "bfa6354851968bdbfe9d6d6a5a8d407ae9e68444735ea043ee67b63dc99e5e72"
+    },
+    "code": [
+      {"points": 5, "evidence": "engine.py:5–24,27–68 和 solution/analysis.md 成本与取舍。最大长度裁枝、最早性及完整复杂度，含 Index.accept 的二分复核。"},
+      {"points": 5, "evidence": "engine.py:5–24,30–41,43–68。相减、建树、查询各自独立，叶子命中后调用原守卫。"},
+      {"points": 5, "evidence": "engine.py:71–85。只保留当前版本，替换立即丢弃旧索引，首次查询才重建。"}
+    ],
+    "tests": [
+      {"points": 5, "evidence": "test_candidate.py:10–14,28–30。人工可直接计算的绝对分钟常量及无解，不以被测算法生成预期。"},
+      {"points": 5, "evidence": "test_candidate.py:16–39。假日、跨日、取消、网格错过首段与连续替换。"},
+      {"points": 5, "evidence": "test_candidate.py:36–47。对版本数、正式负载探测上界和无解数量断言。"}
+    ],
+    "blockers": []
+  },
+  "trial": {
+    "sha256": {
+      "engine.py": "00f762a6ab4bdaef8e85089e83bea5569f5f622ed5269d6143d544798a6e3d84",
+      "test_candidate.py": "a328b1c7cdb548c67b6f2dd63570b8f7d7ae54b66005d1076d15e328039cbbf5"
+    },
+    "code": [
+      {"points": 0, "evidence": "engine.py:48–54,70–74 和 trial/response.md。搜索树访问上界成立，但整次查询还包含 model.py 的两次 bisect_right。仅一个可用空档时仍可有很多阻塞段，例如一段短工作之后另有大量非工作时段内占用。成功命中时应另加 O(log(W+B+2))，未完整说明该项。"},
+      {"points": 5, "evidence": "engine.py:5–23,26–46,48–80。相减、索引与搜索分离，子树用整数网格上下界剪枝，左优先。"},
+      {"points": 5, "evidence": "engine.py:83–97。每次调用的索引均为局部状态，在 Replace 失效，按需构建。"}
+    ],
+    "tests": [
+      {"points": 5, "evidence": "test_candidate.py:25–42,76–87。具体边界常量及固定随机种子的单空档代数判定，不由被测实现计算预期。"},
+      {"points": 5, "evidence": "test_candidate.py:44–74。跨日尾段、取消、假日、绝对步长、无解、重放和连续替换。"},
+      {"points": 5, "evidence": "test_candidate.py:15–23,89–101。展开数、每个有解恰好一次探测，以及两组正式负载的预期起点均被断言。"}
+    ],
+    "blockers": []
+  }
+}
