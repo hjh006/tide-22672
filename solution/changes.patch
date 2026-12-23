@@ -1,0 +1,155 @@
+--- a/engine.py
++++ b/engine.py
+@@ -1,24 +1,85 @@
+-"""Working baseline. Replace its search algorithm without changing the contract."""
+-from model import Calendar, Find, Meter, Replace, expand
++"""Interval subtraction followed by a chronological max-length tree."""
++from model import Calendar, Find, Index, Meter, Replace, Span, expand
++
++
++def _gaps(index: Index) -> list[Span]:
++    """Subtract sorted, merged busy spans in O(work + busy + gaps) time."""
++    free = []
++    j = 0
++    for left, right in index.work:
++        while j < len(index.busy) and index.busy[j][1] <= left:
++            j += 1
++        cursor = left
++        while j < len(index.busy) and index.busy[j][0] < right:
++            a, b = index.busy[j]
++            if cursor < a:
++                free.append((cursor, a))
++            cursor = max(cursor, b)
++            if cursor >= right:
++                # This blocker may also overlap the next work interval.
++                break
++            j += 1
++        if cursor < right:
++            free.append((cursor, right))
++    return free
++
++
++class _Slots:
++    """Linear build and space. A node stores the longest gap below it."""
++
++    def __init__(self, index: Index):
++        self.index = index
++        self.gaps = _gaps(index)
++        base = 1
++        while base < len(self.gaps):
++            base *= 2
++        self.base = base
++        self.longest = [0] * (2 * base)
++        for i, (a, b) in enumerate(self.gaps):
++            self.longest[base + i] = b - a
++        for i in range(base - 1, 0, -1):
++            self.longest[i] = max(self.longest[2 * i], self.longest[2 * i + 1])
++
++    def first(self, q: Find, meter: Meter) -> int | None:
++        """Visit V = O(G+1) nodes. A hit adds O(log(W+B+2)) for accept."""
++        if q.duration > q.hi - q.lo:
++            return None
++        stack = [(1, 0, self.base)]
++        while stack:
++            node, lo, hi = stack.pop()
++            if self.longest[node] < q.duration or lo >= len(self.gaps):
++                continue
++            if self.gaps[lo][0] + q.duration > q.hi:
++                continue
++            if self.gaps[min(hi, len(self.gaps)) - 1][1] < q.lo + q.duration:
++                continue
++            if node < self.base:
++                mid = (lo + hi) // 2
++                stack.append((2 * node + 1, mid, hi))
++                stack.append((2 * node, lo, mid))
++                continue
++            a, b = self.gaps[lo]
++            lower = max(q.lo, a)
++            t = lower + (q.phase - lower) % q.step
++            if t + q.duration <= min(q.hi, b):
++                if not self.index.accept(q, t, meter):
++                    raise RuntimeError("slot and canonical check disagree")
++                return t
++        return None
+ 
+ 
+ def plan(initial: Calendar, script: tuple[Find | Replace, ...],
+          meter: Meter) -> list[int | None]:
++    """Drop the whole index on Replace. Only queried versions incur a build."""
+     calendar = initial
+-    index = None
++    slots = None
+     answers = []
+     for event in script:
+         if isinstance(event, Replace):
+             calendar = event.calendar
+-            index = None
++            slots = None
+             continue
+-        if index is None:
+-            index = expand(calendar, meter)
+-        first = event.lo + (event.phase - event.lo) % event.step
+-        for t in range(first, event.hi - event.duration + 1, event.step):
+-            if index.accept(event, t, meter):
+-                answers.append(t)
+-                break
+-        else:
+-            answers.append(None)
++        if slots is None:
++            slots = _Slots(expand(calendar, meter))
++        answers.append(slots.first(event, meter))
+     return answers
+--- /dev/null
++++ b/test_candidate.py
+@@ -0,0 +1,51 @@
++"""Regression tests independent of the search implementation."""
++import unittest
++
++from engine import plan
++from model import DAY, Calendar, Find, Meter, Replace, Rule
++from workload import load
++
++
++class SlotTests(unittest.TestCase):
++    def test_boundary_and_crossing_blocker(self):
++        work = tuple(Rule(0, 1, 1, t, 10) for t in (10, 40, 50, 70))
++        c = Calendar(1, work, (Rule(0, 1, 1, 16, 30),))
++        qs = (Find(10, 60, 6), Find(11, 60, 14), Find(11, 60, 15))
++        self.assertEqual(plan(c, qs, Meter()), [10, 46, None])
++
++    def test_holiday_masks_only_one_date(self):
++        c = Calendar(3, (Rule(0, 3, 1, 1430, 30),), holidays=(1,))
++        qs = (Find(1429, 1600, 10), Find(1431, 2900, 10),
++              Find(1440, 2900, 21), Find(2879, 2900, 16, 7, 3))
++        self.assertEqual(plan(c, qs, Meter()), [1430, 2880, None, 2880])
++
++    def test_skip_does_not_cancel_yesterday(self):
++        c = Calendar(3, (Rule(0, 3, 1, 0, DAY),),
++                     (Rule(0, 3, 1, 1430, 20, (1,)),))
++        qs = (Find(1440, 1461, 11), Find(2870, 2890, 20))
++        self.assertEqual(plan(c, qs, Meter()), [1450, 2870])
++
++    def test_later_gap_when_grid_misses(self):
++        c = Calendar(1, (Rule(0, 1, 1, 5, 6), Rule(0, 1, 1, 15, 13)))
++        self.assertEqual(plan(c, (Find(0, 28, 6, 10, 2),), Meter()), [22])
++
++    def test_replacement_is_lazy_and_invalidates(self):
++        empty = Calendar(1, ())
++        full = Calendar(1, (Rule(0, 1, 1, 0, DAY),))
++        q = Find(0, 40, 40)
++        meter = Meter()
++        script = (q, Replace(empty), Replace(full), q, Replace(empty), q)
++        self.assertEqual(plan(empty, script, meter), [None, 0, None])
++        self.assertEqual(meter.expansions, 3)
++
++    def test_no_per_minute_fallback(self):
++        for kind in ('long', 'shards'):
++            meter = Meter()
++            answers = plan(*load(kind), meter)
++            self.assertEqual(answers.count(None), 8)
++            self.assertLessEqual(meter.probes, 4 * len(answers))
++            self.assertEqual(meter.expansions, 1)
++
++
++if __name__ == '__main__':
++    unittest.main()
