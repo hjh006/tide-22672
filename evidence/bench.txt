@@ -1,0 +1,57 @@
+{"os": "Linux", "kernel": "6.18.64", "machine": "x86_64", "python": "3.12.16", "runtime": "CPython", "seed": 7643, "timer": "perf_counter_ns", "rounds": 7, "warmup": 1, "min_speedup": 3, "max_probes_per_query": 4}
+long input_sha256 fb63429d75d54761924285d561dd367c41c09cfe8017bade76413dc174749f38 queries 36
+long warmup baseline {"elapsed_ns": 251353603, "residual_ns": 251292741, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 60862}
+long warmup reference {"elapsed_ns": 117907, "residual_ns": 71928, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 45979}
+long warmup trial {"elapsed_ns": 124597, "residual_ns": 88623, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 35974}
+long 1 baseline {"elapsed_ns": 251205732, "residual_ns": 251175677, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 30055}
+long 1 reference {"elapsed_ns": 75733, "residual_ns": 42493, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 33240}
+long 1 trial {"elapsed_ns": 95193, "residual_ns": 55033, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 40160}
+long 2 trial {"elapsed_ns": 93731, "residual_ns": 49104, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 44627}
+long 2 reference {"elapsed_ns": 83425, "residual_ns": 49194, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 34231}
+long 2 baseline {"elapsed_ns": 242046224, "residual_ns": 242013024, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 33200}
+long 3 baseline {"elapsed_ns": 256344438, "residual_ns": 256294714, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 49724}
+long 3 reference {"elapsed_ns": 106419, "residual_ns": 58397, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 48022}
+long 3 trial {"elapsed_ns": 94261, "residual_ns": 55593, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 38668}
+long 4 trial {"elapsed_ns": 83846, "residual_ns": 48934, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 34912}
+long 4 reference {"elapsed_ns": 83074, "residual_ns": 48372, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 34702}
+long 4 baseline {"elapsed_ns": 254020538, "residual_ns": 253988310, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 32228}
+long 5 baseline {"elapsed_ns": 233473434, "residual_ns": 233430981, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 42453}
+long 5 reference {"elapsed_ns": 108472, "residual_ns": 60279, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 48193}
+long 5 trial {"elapsed_ns": 106540, "residual_ns": 59229, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 47311}
+long 6 trial {"elapsed_ns": 98097, "residual_ns": 54752, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 43345}
+long 6 reference {"elapsed_ns": 90636, "residual_ns": 51227, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 39409}
+long 6 baseline {"elapsed_ns": 253263608, "residual_ns": 253223999, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 39609}
+long 7 baseline {"elapsed_ns": 256024038, "residual_ns": 255977108, "probes": 656228, "expansions": 1, "occurrences": 50, "expansion_ns": 46930}
+long 7 reference {"elapsed_ns": 95853, "residual_ns": 54201, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 41652}
+long 7 trial {"elapsed_ns": 101322, "residual_ns": 71097, "probes": 28, "expansions": 1, "occurrences": 50, "expansion_ns": 30225}
+long summary baseline {"median_ns": 253263608, "mad_ns": 2760430, "min_ns": 233473434, "max_ns": 256344438, "expansion_median_ns": 39609, "residual_median_ns": 253223999, "max_probes": 656228, "expansions": 1, "peak_traced_bytes": 4672, "speedup": 1.0, "count_ok": false, "speed_ok": false}
+long summary reference {"median_ns": 90636, "mad_ns": 7562, "min_ns": 75733, "max_ns": 108472, "expansion_median_ns": 39409, "residual_median_ns": 51227, "max_probes": 28, "expansions": 1, "peak_traced_bytes": 4672, "speedup": 2794.2937464142283, "count_ok": true, "speed_ok": true}
+long summary trial {"median_ns": 95193, "mad_ns": 2904, "min_ns": 83846, "max_ns": 106540, "expansion_median_ns": 40160, "residual_median_ns": 55033, "max_probes": 28, "expansions": 1, "peak_traced_bytes": 4672, "speedup": 2660.527643839358, "count_ok": true, "speed_ok": true}
+shards input_sha256 837cfaa6f2329435655054030c9b54d4f5ce1fc5ebf8be0cd733cffd3dd1a3a5 queries 36
+shards warmup baseline {"elapsed_ns": 397838759, "residual_ns": 396384821, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1453938}
+shards warmup reference {"elapsed_ns": 3080524, "residual_ns": 1690732, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1389792}
+shards warmup trial {"elapsed_ns": 2989377, "residual_ns": 1677922, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1311455}
+shards 1 baseline {"elapsed_ns": 433089382, "residual_ns": 431773872, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1315510}
+shards 1 reference {"elapsed_ns": 3149437, "residual_ns": 1763532, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1385905}
+shards 1 trial {"elapsed_ns": 3022456, "residual_ns": 1642459, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1379997}
+shards 2 trial {"elapsed_ns": 2963298, "residual_ns": 1627317, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1335981}
+shards 2 reference {"elapsed_ns": 3099392, "residual_ns": 1717001, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1382391}
+shards 2 baseline {"elapsed_ns": 380115124, "residual_ns": 378743299, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1371825}
+shards 3 baseline {"elapsed_ns": 400890222, "residual_ns": 399481422, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1408800}
+shards 3 reference {"elapsed_ns": 3172822, "residual_ns": 1712495, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1460327}
+shards 3 trial {"elapsed_ns": 2976498, "residual_ns": 1665164, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1311334}
+shards 4 trial {"elapsed_ns": 3009887, "residual_ns": 1675448, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1334439}
+shards 4 reference {"elapsed_ns": 3103117, "residual_ns": 1742069, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1361048}
+shards 4 baseline {"elapsed_ns": 441731691, "residual_ns": 440411975, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1319716}
+shards 5 baseline {"elapsed_ns": 441673478, "residual_ns": 440285469, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1388009}
+shards 5 reference {"elapsed_ns": 3339702, "residual_ns": 1773446, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1566256}
+shards 5 trial {"elapsed_ns": 3096878, "residual_ns": 1670352, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1426526}
+shards 6 trial {"elapsed_ns": 3027874, "residual_ns": 1637051, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1390823}
+shards 6 reference {"elapsed_ns": 3206773, "residual_ns": 1834899, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1371874}
+shards 6 baseline {"elapsed_ns": 440241133, "residual_ns": 438706795, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1534338}
+shards 7 baseline {"elapsed_ns": 430568386, "residual_ns": 429017624, "probes": 886612, "expansions": 1, "occurrences": 2718, "expansion_ns": 1550762}
+shards 7 reference {"elapsed_ns": 2825872, "residual_ns": 1949450, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 876422}
+shards 7 trial {"elapsed_ns": 3403998, "residual_ns": 1713767, "probes": 28, "expansions": 1, "occurrences": 2718, "expansion_ns": 1690231}
+shards summary baseline {"median_ns": 433089382, "mad_ns": 8584096, "min_ns": 380115124, "max_ns": 441731691, "expansion_median_ns": 1388009, "residual_median_ns": 431773872, "max_probes": 886612, "expansions": 1, "peak_traced_bytes": 543384, "speedup": 1.0, "count_ok": false, "speed_ok": false}
+shards summary reference {"median_ns": 3149437, "mad_ns": 50045, "min_ns": 2825872, "max_ns": 3339702, "expansion_median_ns": 1382391, "residual_median_ns": 1763532, "max_probes": 28, "expansions": 1, "peak_traced_bytes": 606532, "speedup": 137.51327046707078, "count_ok": true, "speed_ok": true}
+shards summary trial {"median_ns": 3022456, "mad_ns": 45958, "min_ns": 2963298, "max_ns": 3403998, "expansion_median_ns": 1379997, "residual_median_ns": 1665164, "max_probes": 28, "expansions": 1, "peak_traced_bytes": 607428, "speedup": 143.29054980452983, "count_ok": true, "speed_ok": true}

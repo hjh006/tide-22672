@@ -1,0 +1,8 @@
+long ns 22352991 expand_ns 37596 occurrences 20 queries 16 probes 103362 feasible 12
+long ns 23035461 expand_ns 30716 occurrences 20 queries 16 probes 103362 feasible 12
+long ns 22836203 expand_ns 24176 occurrences 20 queries 16 probes 103362 feasible 12
+long median_ns 22836203 probes/query 6460.125
+shards ns 36775809 expand_ns 463013 occurrences 972 queries 16 probes 128253 feasible 12
+shards ns 34704128 expand_ns 346378 occurrences 972 queries 16 probes 128253 feasible 12
+shards ns 41027974 expand_ns 2058852 occurrences 972 queries 16 probes 128253 feasible 12
+shards median_ns 36775809 probes/query 8015.8125
